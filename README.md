@@ -5,7 +5,9 @@ envelopes of nine threatened medium- and large-sized mammal taxa in the Atlantic
 Janeiro State, Brazil.
 
 **Author:** Maria Eduarda Nacif
-**Status:** manuscript in preparation. Last revision of the analysis chain: 4 November 2026.
+**Status:** analysis of the undergraduate monograph (TCC) defended and approved at the Universidade Estadual
+do Norte Fluminense Darcy Ribeiro on 2 December 2026; article in preparation. Release `v1.1-tcc` is the
+version cited in the monograph. Last revision of the analysis chain: 6 November 2026.
 **R version:** 4.5.2
 
 ---
@@ -83,17 +85,19 @@ Two inputs are not tracked, because of their size or origin:
 
 | Script | What it does | Reads | Main outputs |
 |---|---|---|---|
-| `00_recompute_class_metrics.R` | Recomputes the class-level metrics from the rasters and fills the empty cells of two units | rasters, FRAGSTATS patch tables, `Data_Raw_FINAL.csv` | `Tabela_Metricas_Recomputada.csv`, Tables S32 and S33 |
-| `01_prepare_data_and_ordination.R` | Builds the analytical dataset; NMDS, envfit, betadisper and PERMANOVA of composition on Hellinger distances, repeated on Bray-Curtis dissimilarities of class area, with envelope size entered first, and on Aitchison distances | `Data_Raw_FINAL.csv`, script 00 table, shapefiles | `Data_Raw_WithCoords.csv`, Table 1, Figures 2 to 4, Table S14b, Figure S1b |
-| `02_constrained_ordination_and_partitioning.R` | Collinearity screening, variation partitioning (landscape against space) and RDA of composition, also without the two patch densities | `Data_Raw_WithCoords.csv` | Table 2, Table S39c, Figures 5, S1 and S8 |
-| `03_univariate_model_selection.R` | Six specifications compared; the full a priori model; spatial sensitivity; selection uncertainty; genus-level slopes | `Data_Raw_WithCoords.csv`, Moran eigenvectors of script 02 | Table 3, Figure 7, Figures S2 to S7 and S10 |
-| `04_geometric_coupling_diagnostic.R` | Checks the identity that ties patch density to the response | `Data_Raw_WithCoords.csv` | Table S26 |
-| `05_ratio_artifact_test.R` | Permutation test of the ratio artifact; selects and reports the model of the manuscript | `Data_Raw_WithCoords.csv` | Table 4, Figure 6, Tables S28a to S28f, Figure S9 |
-| `06_spatial_autocorrelation_checks.R` | Screens negative spatial autocorrelation, tests Moran's I of the residuals, refits the reported model with the Moran eigenvectors and tests its residuals with DHARMa | `Data_Raw_WithCoords.csv`, outputs of scripts 02 and 05 | Tables S34b and S38b |
-| `08_sampling_effort_sensitivity.R` | Refits the reported model with the number of occurrence records as a covariate | `Data_Raw_WithCoords.csv`, occurrence records, shapefiles | Tables S42 and S42b |
+| `00_recompute_class_metrics.R` | Recomputes the class-level metrics from the rasters and fills the empty cells of two units | rasters, FRAGSTATS patch tables, `Data_Raw_FINAL.csv` | `Tabela_Metricas_Recomputada.csv`, the recomputation checks of Section 1.2 of the supplementary material |
+| `01_prepare_data_and_ordination.R` | Builds the analytical dataset; NMDS, envfit, betadisper and PERMANOVA of composition on Hellinger distances, repeated on Bray-Curtis dissimilarities of class area, with envelope size entered first, and on Aitchison distances | `Data_Raw_FINAL.csv`, script 00 table, shapefiles | `Data_Raw_WithCoords.csv`, Table 1, Figures 2 to 4, Tables S8 to S12, Figure S4 |
+| `02_constrained_ordination_and_partitioning.R` | Collinearity screening, variation partitioning (landscape against space) and RDA of composition, also without the two patch densities | `Data_Raw_WithCoords.csv` | Table 2, Tables S4, S6 and S13, Figures 5, S1 and S5 |
+| `03_univariate_model_selection.R` | Six specifications compared; the full a priori model; spatial sensitivity; selection uncertainty; genus-level slopes | `Data_Raw_WithCoords.csv`, Moran eigenvectors of script 02 | Table 3, Figure 7, Tables S7, S15, S17, S20 and S22, Figures S2, S3 and S7 |
+| `04_geometric_coupling_diagnostic.R` | Checks the identity that ties patch density to the response | `Data_Raw_WithCoords.csv` | coupling controls that the final text no longer shows |
+| `05_ratio_artifact_test.R` | Permutation test of the ratio artifact; selects and reports the model of the manuscript | `Data_Raw_WithCoords.csv` | Table 4, Figure 6, Tables S5, S14, S16, S17, S18, S20, S21 and S23, Figure S6 |
+| `06_spatial_autocorrelation_checks.R` | Screens negative spatial autocorrelation, tests Moran's I of the residuals, refits the reported model with the Moran eigenvectors and tests its residuals with DHARMa | `Data_Raw_WithCoords.csv`, outputs of scripts 02 and 05 | Tables S13 and S17 |
+| `08_sampling_effort_sensitivity.R` | Refits the reported model with the number of occurrence records as a covariate | `Data_Raw_WithCoords.csv`, occurrence records, shapefiles | Table S19 |
 
-`docs/SCRIPTS.md` describes each script in more detail, and `docs/TABLE_MAP.md` lists the file behind
-every table and figure of the manuscript and of the supplementary material.
+Table numbers follow the final version of the monograph and of its supplementary material (3 December
+2026). `docs/SCRIPTS.md` describes each script in more detail, and `docs/TABLE_MAP.md` lists the file
+behind every table and figure of the monograph and of the supplementary material, with the numbers used
+until 2 December 2026.
 
 ## How to run
 
@@ -115,7 +119,7 @@ the slowest; script 00 takes a few minutes.
 - The seed is fixed at 123 in every script.
 - Permutation tests use 9,999 permutations, except the null of the AICc difference in script 05,
   which uses 2,000 because each permutation refits two models. Permutations whose fit ends with an error
-  or a warning are skipped, and Tables S28b and S28c report how many entered each null.
+  or a warning are skipped, and Table S14 reports how many entered each null.
 - Cross-validation is exact leave-one-out, with leave-one-genus-out reported beside it.
 - AICc and BIC are both reported.
 - Term tests in the redundancy analysis are marginal; the sequential tests are exported for comparison.
@@ -123,7 +127,7 @@ the slowest; script 00 takes a few minutes.
   script 02 (redundancy analysis), so that the size of the sampling window, which is the response of the
   univariate models, does not enter the analysis of composition. Script 01 repeats the tests on
   Bray-Curtis dissimilarities of the square root of the class area, whose first NMDS axis follows the
-  window size, with the window size entered first, and on Aitchison distances (Table S14b).
+  window size, with the window size entered first, and on Aitchison distances (Table S10).
 - `sessionInfo()` is printed at the end of every script and written to `session_info_part*.txt` in the
   output folder.
 - Figures are written as TIFF files at 500 dpi with LZW compression, with Okabe-Ito colors, which remain
@@ -159,17 +163,23 @@ name. The scripts therefore call `dplyr::select()` where the masking could occur
 
 ## What is not in this repository
 
-The study area map (Figure 1) and the weighted conservation value index (Figure 8, Tables S36 and S37)
-were built in ArcGIS Pro, not in R. Section 5 of the supplementary material states the geoprocessing
-steps, and the input polygons are archived here, so both can be rebuilt.
+The study area map (Figure 1) and the weighted conservation value index (Figure 8, Tables S24 and S25)
+were built in ArcGIS Pro, not in R. Section 3 of the supplementary material states the geoprocessing
+steps of the index, and the input polygons are archived here, so it can be rebuilt.
 
 ## Changes
 
-The commit history records the changes of each revision of the code.
+The commit history records the changes of each revision of the code. After release `v1.1-tcc`, only the
+documentation changed: on 3 December 2026, `docs/TABLE_MAP.md` and this file were updated to the final
+numbering of the tables and figures of the monograph.
 
 ## Citation
 
-Please cite the manuscript once it is published. Until then, cite this repository.
+Please cite the article once it is published. Until then, cite the monograph and this repository:
+
+Nacif MEMM (2026). Assessing the Landscape Composition and Configuration of Threatened Medium- and
+Large-Sized Mammals using Habitat Envelopes as Sampling Windows. Monografia (Licenciatura em Biologia),
+Universidade Estadual do Norte Fluminense Darcy Ribeiro, Campos dos Goytacazes.
 
 ## References
 

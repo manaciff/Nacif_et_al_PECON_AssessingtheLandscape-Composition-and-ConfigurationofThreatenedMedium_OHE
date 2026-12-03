@@ -7,6 +7,9 @@ One section per script. Each states the question the script answers, the decisio
 checks it enforces and what it writes. `TABLE_MAP.md` maps every output file to the table or figure of
 the manuscript that reports it.
 
+Table numbers in this file are those of the supplementary material until 2 December 2026. The final
+version of the monograph renumbered them on 3 December 2026; `TABLE_MAP.md` gives both numbers for each item.
+
 ---
 
 ## `00_recompute_class_metrics.R`
