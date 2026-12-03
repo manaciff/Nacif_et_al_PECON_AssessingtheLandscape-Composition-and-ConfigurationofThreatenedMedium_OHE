@@ -1,22 +1,26 @@
-# R
+# R session files
 .Rhistory
 .RData
 .Rproj.user/
 *.Rproj
 
-# Dados pesados: distribuir por repositorio com DOI, nao pelo Git.
-# Os 67 rasters por unidade somam 2,6 GB e so o script 00 os le.
-Dados/Rasters/
+# Large data are archived in a data repository with a DOI, not in Git.
+# The 67 per-unit rasters total 2.6 GB and only script 00 reads them. The note
+# that explains how to obtain them stays in the repository.
+Dados/Rasters/*
+!Dados/Rasters/UA_RASTER/
+Dados/Rasters/UA_RASTER/*
+!Dados/Rasters/UA_RASTER/READ_THIS_FIRST.md
 Dados/Processados/_part0_cache/
 Dados/Brutos/
 
-# Saidas grandes
+# Figures, which the scripts rebuild
 Outputs/**/*.tiff
 
-# Arquivos de transferencia e de sessao
+# Transfer and temporary files
 *.tgz
 _to_delete/
 
-# Sistema
+# Operating system files
 .DS_Store
 Thumbs.db
