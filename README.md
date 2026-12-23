@@ -6,8 +6,9 @@ Janeiro State, Brazil.
 
 **Author:** Maria Eduarda Nacif
 **Status:** analysis of the undergraduate monograph (TCC) defended and approved at the Universidade Estadual
-do Norte Fluminense Darcy Ribeiro on 2 December 2026; article in preparation. Release `v1.1-tcc` is the
-version cited in the monograph. Last revision of the analysis chain: 6 November 2026.
+do Norte Fluminense Darcy Ribeiro on 2 December 2026, and of the article derived from it. Release `v1.1-tcc`
+is the version cited in the monograph, and release `v1.2-pecon` is the version cited in the article. Last
+revision of the analysis chain: 6 November 2026.
 **R version:** 4.5.2
 
 ---
@@ -59,7 +60,6 @@ run_all.R                          runs the chain in order (see "How to run")
 Dados/Processados/                 tabular inputs, and the files the scripts write back
 Dados/FRAGSTATS_RESULT/            FRAGSTATS patch and class tables, read by script 00
 Dados/Rasters/UA_RASTER/           67 per-unit rasters, read by script 00 (not tracked; see below)
-Dados/Shapefiles/                  hexagonal grid and the conservation value index layers
 08_Dados_Especies/                 per-taxon envelope polygons, read by scripts 01 and 08
 Outputs/                           archived tables and figures, one subfolder per part: the run of
                                    16 October 2026, with the outputs of scripts 01 and 02 from their
@@ -79,7 +79,9 @@ Two inputs are not tracked, because of their size or origin:
   `Dados/Processados/Tabela_Metricas_Recomputada.csv`, which is tracked, so the other scripts run
   without the rasters.
 - `Dados/Brutos/Coordenates_sp_Data.xlsx`, the occurrence records compiled by Macedo et al. (2019), read
-  only by script 08.
+  only by script 08. They give exact localities of threatened taxa, so they are not archived here. In a
+  clone, script 08 therefore stops with a message; its outputs, including the number of records in each
+  unit, are in `Outputs/PartVI/`.
 
 ## The scripts
 
@@ -97,7 +99,8 @@ Two inputs are not tracked, because of their size or origin:
 Table numbers follow the final version of the monograph and of its supplementary material (3 December
 2026). `docs/SCRIPTS.md` describes each script in more detail, and `docs/TABLE_MAP.md` lists the file
 behind every table and figure of the monograph and of the supplementary material, with the numbers used
-until 2 December 2026.
+until 2 December 2026. `docs/TABLE_MAP_ARTICLE.md` does the same for the article. The table numbers in the
+table above are those of the monograph.
 
 ## How to run
 
@@ -165,7 +168,9 @@ name. The scripts therefore call `dplyr::select()` where the masking could occur
 
 The study area map (Figure 1) and the weighted conservation value index (Figure 8, Tables S24 and S25)
 were built in ArcGIS Pro, not in R. Section 3 of the supplementary material states the geoprocessing
-steps of the index, and the input polygons are archived here, so it can be rebuilt.
+steps of the index, and the envelope polygons it starts from are archived here (`08_Dados_Especies/`), so
+it can be rebuilt. The numbers in this paragraph are those of the monograph; the article shows the index in
+Fig. 3 and Tables S26 and S27.
 
 ## Changes
 
@@ -173,9 +178,14 @@ The commit history records the changes of each revision of the code. After relea
 documentation changed: on 3 December 2026, `docs/TABLE_MAP.md` and this file were updated to the final
 numbering of the tables and figures of the monograph.
 
+Release `v1.2-pecon` adds `docs/TABLE_MAP_ARTICLE.md`, which maps the outputs to the tables and figures of
+the article, and removes `Dados/Shapefiles/`, which held layers of an earlier version of the index that no
+script reads. The scripts, the derived data tables and the outputs are those of `v1.1-tcc`.
+
 ## Citation
 
-Please cite the article once it is published. Until then, cite the monograph and this repository:
+Please cite the article once it is published. Until then, cite the monograph and the archived release of
+this repository (`CITATION.cff`):
 
 Nacif MEMM (2026). Assessing the Landscape Composition and Configuration of Threatened Medium- and
 Large-Sized Mammals using Habitat Envelopes as Sampling Windows. Monografia (Licenciatura em Biologia),
