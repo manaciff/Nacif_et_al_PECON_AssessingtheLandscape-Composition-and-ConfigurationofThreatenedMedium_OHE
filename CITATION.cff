@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Assessing the Landscape Composition and Configuration of Threatened Medium- and Large-Sized Mammals using Habitat Envelopes as Sampling Windows"
+title: "Code and data for: Assessing the Landscape Composition and Configuration of Threatened Medium- and Large-Sized Mammals using Habitat Envelopes as Sampling Windows"
 abstract: >-
   Analysis code and derived data for a study of landscape composition and
   configuration within the occupied habitat envelopes of nine threatened medium-
@@ -31,7 +31,7 @@ authors:
     orcid: "https://orcid.org/0000-0002-3415-8119"
     affiliation: "Universidade Estadual do Norte Fluminense, Laboratório de Ciências Ambientais, Campos dos Goytacazes, Rio de Janeiro, Brazil"
 license: MIT
-version: "1.0.0"
+version: "v1.2-pecon"
 # Add date-released and doi when a versioned release is archived (for example, on Zenodo).
 repository-code: "https://github.com/manaciff/Nacif_et_al_PECON_AssessingtheLandscape-Composition-and-ConfigurationofThreatenedMedium_OHE"
 keywords:
